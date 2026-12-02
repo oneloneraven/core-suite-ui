@@ -80,14 +80,14 @@ for (const [name, width, height] of VIEWPORTS) {
 
     it("a 60-character nav item truncates with an ellipsis", async () => {
       await openNavIfCollapsed();
-      const text = await $(".cs-nav-item.cs-long .cs-nav-text");
+      const text = await $(".cs-nav-item.demo-long .cs-nav-text");
       expect((await text.getText()).length).toBe(60);
       expect((await text.getCSSProperty("text-overflow")).value).toBe("ellipsis");
       const clipped = await browser.execute(el => el.scrollWidth > el.clientWidth, text);
       expect(clipped).toBe(true);
-      const item = await $(".cs-nav-item.cs-long");
+      const item = await $(".cs-nav-item.demo-long");
       expect(await item.getSize("width")).toBeLessThanOrEqual(width < 768 ? width : 220);
-      for (const badge of await $$(".cs-nav-item.cs-long .cs-nav-count")) {
+      for (const badge of await $$(".cs-nav-item.demo-long .cs-nav-count")) {
         const inside = await browser.execute(
           (badgeEl, itemEl) => badgeEl.getBoundingClientRect().right <= itemEl.getBoundingClientRect().right,
           badge,
