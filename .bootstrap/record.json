@@ -8,6 +8,8 @@
   "flags": {
     "owner_org": true
   },
-  "skipped": {},
+  "skipped": {
+    "first-pr-merged": "The package plan's Task 7 is the first release (v0.1.0); the starter greeting would only be deleted again"
+  },
   "exceptions": []
 }
