@@ -27,12 +27,26 @@
     "format": "biome format --write .",
     "typecheck": "tsc -p .",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "demo": "vite",
+    "build:demo": "vite build",
+    "test:e2e": "wdio run wdio.conf.js",
+    "e2e:server": "pnpm build:demo && vite preview --port 4173 --strictPort"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.15",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@vitest/coverage-v8": "^5.0.5",
+    "@wdio/cli": "^10.2.0",
+    "@wdio/globals": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
+    "axe-core": "^4.14.1",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vite": "^8.4.0",
+    "vitest": "^5.0.5",
+    "webdriverio": "^10.2.0"
   }
 }

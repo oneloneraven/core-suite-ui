@@ -1,0 +1,33 @@
+.demo-swatch-gold {
+  --swatch: var(--gold);
+}
+
+.demo-swatch-flame {
+  --swatch: var(--flame);
+}
+
+.demo-swatch-amber {
+  --swatch: var(--amber);
+}
+
+.demo-swatch-ember {
+  --swatch: var(--ember);
+}
+
+.demo-sprites {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.demo-theme {
+  display: flex;
+  align-items: center;
+  gap: var(--step-2);
+  color: var(--muted);
+  font-size: var(--text-table);
+}
+
+.demo-prose {
+  max-width: 64ch;
+}

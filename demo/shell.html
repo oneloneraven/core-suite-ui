@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Core Suite UI: shell</title>
+    <link rel="stylesheet" href="../src/index.css">
+    <link rel="stylesheet" href="./demo.css">
+    <script type="module" src="./shell.js"></script>
+  </head>
+  <body>
+    <svg class="demo-sprites" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="fire-mark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff3d1f" />
+          <stop offset="0.55" stop-color="#ff8a1a" />
+          <stop offset="1" stop-color="#ffd23f" />
+        </linearGradient>
+      </defs>
+      <symbol id="mark-e" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="url(#fire-mark)" />
+        <text x="32" y="47" text-anchor="middle" font-size="40" font-weight="800" font-family="Bricolage Grotesque Variable, sans-serif" fill="#1a1206">E</text>
+      </symbol>
+      <symbol id="mark-g" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="url(#fire-mark)" />
+        <text x="32" y="47" text-anchor="middle" font-size="40" font-weight="800" font-family="Bricolage Grotesque Variable, sans-serif" fill="#1a1206">G</text>
+      </symbol>
+      <symbol id="mark-c" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="url(#fire-mark)" />
+        <text x="32" y="47" text-anchor="middle" font-size="40" font-weight="800" font-family="Bricolage Grotesque Variable, sans-serif" fill="#1a1206">C</text>
+      </symbol>
+    </svg>
+
+    <div class="cs-app">
+      <header class="cs-topbar">
+        <button class="cs-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <a class="cs-brand" href="#">
+          <span class="cs-mark"><svg aria-hidden="true" focusable="false"><use href="#mark-e" /></svg></span>
+          <span class="cs-brand-name">Engage</span>
+        </a>
+        <nav class="cs-suite" aria-label="Core Suite">
+          <a class="cs-suite-link" href="#"><span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>Guardian</a>
+          <a class="cs-suite-link" href="#"><span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-c" /></svg></span>Coraxia</a>
+        </nav>
+        <div class="cs-topbar-end">
+          <label class="cs-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" aria-label="Search messages" placeholder="Search messages">
+          </label>
+        </div>
+      </header>
+
+      <div class="cs-body">
+        <nav class="cs-nav" id="main-nav" aria-label="Main">
+          <a class="cs-nav-item" href="#" aria-current="page"><span class="cs-nav-text">Home</span><span class="cs-nav-count">4</span></a>
+          <a class="cs-nav-item" href="#"><span class="cs-nav-text">Repositories</span></a>
+          <a class="cs-nav-item" href="#"><span class="cs-nav-text">Search</span></a>
+          <div class="cs-nav-group">
+            <span class="cs-nav-label">Products</span>
+            <a class="cs-nav-item" href="#"><span class="cs-swatch demo-swatch-gold"></span><span class="cs-nav-text">Climbing Logbook</span><span class="cs-nav-count">3</span></a>
+            <a class="cs-nav-item" href="#"><span class="cs-swatch demo-swatch-flame"></span><span class="cs-nav-text">Deaftly</span><span class="cs-nav-count">1</span></a>
+            <a class="cs-nav-item" href="#"><span class="cs-swatch demo-swatch-amber"></span><span class="cs-nav-text">Beyond Borders</span></a>
+            <a class="cs-nav-item cs-long" href="#"><span class="cs-swatch demo-swatch-ember"></span><span class="cs-nav-text">Alpine Route Planner and Mountain Weather Window Tracker Pro</span><span class="cs-nav-count cs-danger">12</span></a>
+          </div>
+        </nav>
+
+        <main class="cs-main">
+          <div class="cs-page-header">
+            <h1 class="cs-title">Home</h1>
+            <span class="cs-context">Wednesday 2 December</span>
+            <div class="cs-page-actions">
+              <label class="demo-theme">Theme
+                <select id="theme">
+                  <option value="system">System</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <p class="demo-prose">The shell is the top bar, the left navigation and the page header. Everything below the header is the page's own content.</p>
+          <p class="demo-prose"><a href="#">A link in the content</a> uses the accent colour.</p>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
