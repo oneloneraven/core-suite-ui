@@ -31,3 +31,35 @@
 .demo-prose {
   max-width: 64ch;
 }
+
+.demo-product-gold {
+  --product: var(--gold);
+}
+
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--step-3);
+}
+
+.demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--step-3);
+  max-width: 420px;
+  padding: var(--step-3);
+}
+
+.demo-product {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--step-2);
+}
+
+.demo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--step-4);
+  padding: var(--step-3);
+}
