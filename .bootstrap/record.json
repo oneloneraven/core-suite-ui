@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "modules": [
+    "core",
+    "js-toolchain"
+  ],
+  "visibility": "public",
+  "flags": {
+    "owner_org": true
+  },
+  "skipped": {},
+  "exceptions": []
+}

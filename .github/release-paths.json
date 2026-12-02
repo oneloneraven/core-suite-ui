@@ -1,0 +1,14 @@
+{
+  "noneAllowed": [
+    ".bootstrap/record.json",
+    "docs/",
+    ".github/",
+    ".claude/",
+    ".gitignore",
+    "*.md",
+    "test/",
+    "biome.json",
+    "vitest.config.js"
+  ],
+  "noneForbidden": []
+}
