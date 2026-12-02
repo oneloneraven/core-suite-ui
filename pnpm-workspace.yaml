@@ -5,5 +5,9 @@ minimumReleaseAge: 4320
 allowBuilds:
   # Vitest's bundler ships its platform binary through an install script.
   "esbuild": true
+  # WebdriverIO's Edge driver: Edge isn't tested.
+  "edgedriver": false
+  # WebdriverIO downloads the Firefox driver at run time, so its install script isn't needed.
+  "geckodriver": false
 
 overrides: {}

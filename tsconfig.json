@@ -6,10 +6,10 @@
     "strict": false,
     "strictNullChecks": true,
     "target": "ES2023",
-    "lib": ["ES2024"],
+    "lib": ["ES2024", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "skipLibCheck": true
   },
-  "include": ["src/**/*.js", "vitest.config.js"]
+  "include": ["src/**/*.js", "demo/**/*.js", "vitest.config.js"]
 }

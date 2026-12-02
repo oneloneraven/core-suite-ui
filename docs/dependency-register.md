@@ -17,3 +17,7 @@ Last checked against both lists on 2026-10-28.
 | Vitest | Running unit tests | VoidZero Inc. | No | Allowed |
 | Biome | Linting and formatting | Biome project (independent open source) | No | Allowed |
 | TypeScript (`tsc`) | Type checking | Microsoft | Yes | Free, dev-only, no maintained non-Microsoft JavaScript type checker: allowed under the free-tool exception. |
+| Vite | Building the demo pages and serving them for the end-to-end tests | VoidZero Inc. | No | Allowed |
+| axe-core | Automated accessibility checks | Deque Systems | No | Allowed |
+| WebdriverIO | Running end-to-end tests in a browser | OpenJS Foundation | No | Allowed. Chosen over Playwright, whose maintainer Microsoft is a consumer boycott target. |
+| Fontsource (`@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/atkinson-hyperlegible-next`) | Self-hosting the Core Suite typefaces | Fontsource project (independent open source); the typefaces by Mathieu Triay and the Braille Institute | No | Allowed |
