@@ -20,7 +20,7 @@
   --ember-text: #9a1f28;
   --amber: #9a5800;
   --amber-text: #8a4f00;
-  --fire: linear-gradient(135deg, #ff3d1f, #ff8a1a 55%, #ffd23f);
+  --fire: linear-gradient(90deg, #ff3d1f, #ff8a1a, #ffd23f);
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
   --font-text: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --step-1: 4px;

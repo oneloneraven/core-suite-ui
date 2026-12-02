@@ -4,7 +4,7 @@ import { customProperties } from "./css.js";
 
 const css = readFileSync(new URL("../src/tokens.css", import.meta.url), "utf8");
 
-const fire = "linear-gradient(135deg, #ff3d1f, #ff8a1a 55%, #ffd23f)";
+const fire = "linear-gradient(90deg, #ff3d1f, #ff8a1a, #ffd23f)";
 
 const dark = {
   "--ink": "#101010",
