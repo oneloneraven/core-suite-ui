@@ -47,6 +47,8 @@ jobs:
           persist-credentials: false
       - uses: $/.github/actions/setup-node-pnpm
       - run: pnpm test:e2e
+        env:
+          E2E_BROWSERS: chrome,firefox
 
   e2e:
     if: ${{ !cancelled() }}
