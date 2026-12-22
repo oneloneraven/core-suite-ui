@@ -147,10 +147,21 @@
 .cs-topbar-status {
   position: relative;
   display: inline-flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+  overflow: hidden;
   color: var(--muted);
   font-size: var(--text-table);
+  white-space: nowrap;
+}
+
+.cs-topbar-status-text,
+.cs-topbar-status-short {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -170,10 +181,11 @@
 
 .cs-search {
   display: flex;
-  flex: 0 1 320px;
+  flex: 1 1 0;
   align-items: center;
   gap: var(--step-2);
   min-width: 0;
+  max-width: 320px;
   height: 30px;
   padding: 0 10px;
   background: var(--raised);
@@ -342,6 +354,10 @@
 
   .cs-suite-link {
     font-size: 0;
+  }
+
+  .cs-topbar-end {
+    gap: var(--step-2);
   }
 
   .cs-topbar-status-text {

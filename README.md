@@ -125,6 +125,8 @@ An app is a top bar over a body holding the navigation and the main area.
 
 To switch between tools, use the switcher in the top bar in place of `cs-brand`. The button names the current tool and the menu links to the others.
 
+The switcher also replaces `cs-suite` in the top bar. `cs-suite` and `cs-suite-link` are deprecated and will be removed in a future major release.
+
 ```html
 <div class="cs-switcher">
   <button class="cs-switcher-button" type="button" id="switcher-button" aria-haspopup="menu" aria-expanded="false" aria-controls="switcher-menu">

@@ -151,6 +151,43 @@ for (const [name, width, height] of VIEWPORTS) {
       expect(overflow).toBeLessThanOrEqual(0);
     });
 
+    it("the status never overlaps its neighbours, and truncates only when it has no room", async () => {
+      if (width >= 768) return;
+      for (const [label, fits] of [
+        ["All passing", true],
+        ["3 failing", true],
+        ["Not connected", true],
+        ["12 repositories not connected", false],
+      ]) {
+        const result = await browser.execute(value => {
+          const short = document.querySelector(".cs-topbar-status-short");
+          short.textContent = value;
+          const box = selector => document.querySelector(selector).getBoundingClientRect();
+          const status = box(".cs-topbar-status");
+          const label = short.getBoundingClientRect();
+          const text = document.createRange();
+          text.selectNodeContents(short);
+          return {
+            afterSwitcher: status.left >= box(".cs-switcher").right,
+            beforeSearch: status.right <= box(".cs-search").left,
+            labelInside: label.left >= status.left && label.right <= status.right + 0.5,
+            whole: text.getBoundingClientRect().width <= label.width,
+            ellipsis: getComputedStyle(short).textOverflow,
+            sideways: document.documentElement.scrollWidth - window.innerWidth,
+          };
+        }, label);
+        expect({ label, ...result }).toEqual({
+          label,
+          afterSwitcher: true,
+          beforeSearch: true,
+          labelInside: true,
+          whole: fits,
+          ellipsis: "ellipsis",
+          sideways: 0,
+        });
+      }
+    });
+
     it("focus ring is a 2px accent outline", async () => {
       await openNavIfCollapsed();
       await tabTo(".cs-nav-item");
