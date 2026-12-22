@@ -10,4 +10,6 @@ allowBuilds:
   # WebdriverIO downloads the Firefox driver at run time, so its install script isn't needed.
   "geckodriver": false
 
-overrides: {}
+overrides:
+  # GHSA-4x64-245j-54h4: cheerio-select still asks for css-what 6, which has no patched release.
+  "css-what@<8.1.0": "^8.1.0"
