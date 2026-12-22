@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { browser, expect } from "@wdio/globals";
+import { $, browser, expect } from "@wdio/globals";
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 
@@ -33,20 +33,38 @@ async function scan() {
   );
 }
 
+async function load(page, theme, width, height) {
+  await browser.setViewport({ width, height });
+  await browser.url(page);
+  await browser.execute(name => {
+    document.documentElement.dataset.theme = name;
+  }, theme);
+}
+
 for (const page of PAGES) {
   for (const theme of THEMES) {
     for (const [width, height] of VIEWPORTS) {
       describe(`${page} in ${theme} at ${width}px`, () => {
         it("has no WCAG 2.2 AA violations", async () => {
-          await browser.setViewport({ width, height });
-          await browser.url(page);
-          await browser.execute(name => {
-            document.documentElement.dataset.theme = name;
-          }, theme);
+          await load(page, theme, width, height);
           const violations = await scan();
           expect(JSON.stringify(violations, null, 2)).toBe("[]");
         });
       });
     }
+  }
+}
+
+for (const theme of THEMES) {
+  for (const [width, height] of VIEWPORTS) {
+    describe(`the open product switcher in ${theme} at ${width}px`, () => {
+      it("has no WCAG 2.2 AA violations", async () => {
+        await load("/shell.html", theme, width, height);
+        await $(".cs-switcher-button").click();
+        await $(".cs-switcher-menu").waitForDisplayed();
+        const violations = await scan();
+        expect(JSON.stringify(violations, null, 2)).toBe("[]");
+      });
+    });
   }
 }

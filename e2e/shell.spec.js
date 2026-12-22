@@ -97,6 +97,97 @@ for (const [name, width, height] of VIEWPORTS) {
       }
     });
 
+    it("the product switcher menu is closed until opened, 260px wide and inside the viewport", async () => {
+      const menu = $(".cs-switcher-menu");
+      expect(await menu.isDisplayed()).toBe(false);
+      await $(".cs-switcher-button").click();
+      await menu.waitForDisplayed();
+      const box = await browser.execute(
+        el => {
+          const { left, right, width: menuWidth, top } = el.getBoundingClientRect();
+          const button = document.querySelector(".cs-switcher-button").getBoundingClientRect();
+          return { left, right, width: Math.round(menuWidth), below: top >= button.bottom };
+        },
+        await menu,
+      );
+      expect(box.width).toBe(260);
+      expect(box.below).toBe(true);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(width);
+      const onTop = await browser.execute(() => {
+        const item = document.querySelector(".cs-switcher-item");
+        const { left, top, width: w, height: h } = item.getBoundingClientRect();
+        return item.contains(document.elementFromPoint(left + w / 2, top + h / 2));
+      });
+      expect(onTop).toBe(true);
+    });
+
+    it("the open switcher button takes the raised background", async () => {
+      const button = $(".cs-switcher-button");
+      await button.click();
+      const background = await browser.execute(el => getComputedStyle(el).backgroundColor, await button);
+      expect(background).toBe(await colourOf("--raised"));
+    });
+
+    it("the status shows the full text from 768px and the short label below it", async () => {
+      const [text, short] = await browser.execute(() =>
+        [".cs-topbar-status-text", ".cs-topbar-status-short"].map(selector => {
+          const el = document.querySelector(selector);
+          return { display: getComputedStyle(el).display, width: el.getBoundingClientRect().width };
+        }),
+      );
+      expect(text.display).not.toBe("none");
+      if (width < 768) {
+        expect(text.width).toBeLessThanOrEqual(1);
+        expect(short.display).not.toBe("none");
+        expect(short.width).toBeGreaterThan(40);
+      } else {
+        expect(text.width).toBeGreaterThan(50);
+        expect(short.display).toBe("none");
+      }
+      expect(await $(".cs-topbar-status .cs-dot").isDisplayed()).toBe(true);
+      expect(await $(".cs-topbar-status .cs-mark").isDisplayed()).toBe(true);
+      const overflow = await browser.execute(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+
+    it("the status never overlaps its neighbours, and truncates only when it has no room", async () => {
+      if (width >= 768) return;
+      for (const [label, fits] of [
+        ["All passing", true],
+        ["3 failing", true],
+        ["Not connected", true],
+        ["12 repositories not connected", false],
+      ]) {
+        const result = await browser.execute(value => {
+          const short = document.querySelector(".cs-topbar-status-short");
+          short.textContent = value;
+          const box = selector => document.querySelector(selector).getBoundingClientRect();
+          const status = box(".cs-topbar-status");
+          const label = short.getBoundingClientRect();
+          const text = document.createRange();
+          text.selectNodeContents(short);
+          return {
+            afterSwitcher: status.left >= box(".cs-switcher").right,
+            beforeSearch: status.right <= box(".cs-search").left,
+            labelInside: label.left >= status.left && label.right <= status.right + 0.5,
+            whole: text.getBoundingClientRect().width <= label.width,
+            ellipsis: getComputedStyle(short).textOverflow,
+            sideways: document.documentElement.scrollWidth - window.innerWidth,
+          };
+        }, label);
+        expect({ label, ...result }).toEqual({
+          label,
+          afterSwitcher: true,
+          beforeSearch: true,
+          labelInside: true,
+          whole: fits,
+          ellipsis: "ellipsis",
+          sideways: 0,
+        });
+      }
+    });
+
     it("focus ring is a 2px accent outline", async () => {
       await openNavIfCollapsed();
       await tabTo(".cs-nav-item");

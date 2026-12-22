@@ -121,6 +121,48 @@ An app is a top bar over a body holding the navigation and the main area.
 - Long names in `cs-nav-text` truncate with an ellipsis.
 - `cs-swatch` takes its colour from the `--swatch` custom property.
 
+#### Product switcher
+
+To switch between tools, use the switcher in the top bar in place of `cs-brand`. The button names the current tool and the menu links to the others.
+
+The switcher also replaces `cs-suite` in the top bar. `cs-suite` and `cs-suite-link` are deprecated and will be removed in a future major release.
+
+```html
+<div class="cs-switcher">
+  <button class="cs-switcher-button" type="button" id="switcher-button" aria-haspopup="menu" aria-expanded="false" aria-controls="switcher-menu">
+    <span class="cs-mark"><svg aria-hidden="true" focusable="false"><use href="#mark-e" /></svg></span>
+    Engage
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+  </button>
+  <div class="cs-switcher-menu" id="switcher-menu" role="menu" aria-labelledby="switcher-button" hidden>
+    <a class="cs-switcher-item" role="menuitem" tabindex="-1" href="…">
+      <span class="cs-mark"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>
+      <span>
+        <span class="cs-switcher-name">Guardian</span>
+        <span class="cs-switcher-desc">A short description</span>
+      </span>
+    </a>
+  </div>
+</div>
+```
+
+The menu is closed with the `hidden` attribute. Your script toggles it together with `aria-expanded` on the button, and implements the keyboard behaviour described under [Accessibility](#accessibility).
+
+#### Status line
+
+```html
+<div class="cs-topbar-end">
+  <span class="cs-topbar-status">
+    <span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>
+    <span class="cs-dot" aria-hidden="true"></span>
+    <span class="cs-topbar-status-text">All 23 repositories passing</span>
+    <span class="cs-topbar-status-short" aria-hidden="true">All passing</span>
+  </span>
+</div>
+```
+
+The dot takes the same state classes as in a pill. From 768 pixels `cs-topbar-status-text` shows. Below that it is hidden visually, stays available to screen readers, and `cs-topbar-status-short` shows in its place. The short label must state the status in words (for example "All passing", "3 failing" or "Not connected"), so that state is never shown by colour alone.
+
 ### Statistics
 
 ```html
@@ -247,7 +289,7 @@ The base type is 14 pixels. Page titles use `cs-title`, section headings `cs-hea
 
 Every class the CSS defines, by part. Anything not listed here is not part of the contract.
 
-- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-suite`, `.cs-suite-link`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
+- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-suite`, `.cs-suite-link`, `.cs-switcher`, `.cs-switcher-button`, `.cs-switcher-menu`, `.cs-switcher-item`, `.cs-switcher-name`, `.cs-switcher-desc`, `.cs-topbar-status`, `.cs-topbar-status-text`, `.cs-topbar-status-short`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
 - Statistics: `.cs-stats`, `.cs-stat`, `.cs-stat-label`, `.cs-stat-value`, `.cs-stat-note`
 - Panels and tables: `.cs-panel`, `.cs-panel-header`, `.cs-panel-meta`, `.cs-heading`, `.cs-fire-rule`, `.cs-scroll`, `.cs-table`, `.cs-num`, `.cs-actions`, `.cs-truncate`
 - Controls: `.cs-button`, `.cs-primary`, `.cs-attention`, `.cs-destructive`, `.cs-danger`, `.cs-small`, `.cs-segmented`, `.cs-pill`, `.cs-dot`, `.cs-dot-attention`, `.cs-dot-danger`, `.cs-dot-muted`, `.cs-tabs`, `.cs-tab`
@@ -260,6 +302,14 @@ Every class the CSS defines, by part. Anything not listed here is not part of th
 ## Accessibility
 
 Both themes meet WCAG 2.2 AA, checked with axe in Chromium and Firefox on every change. Controls are 32 pixels high (28 for small ones), and 44 under a coarse pointer. Focus is a 2 pixel outline in the accent colour with a 2 pixel offset.
+
+The package ships no JavaScript, so each tool implements the keyboard behaviour of the product switcher:
+
+- Enter, Space or Arrow Down on the button opens the menu and focuses the first item.
+- Arrow Up and Arrow Down move between items.
+- Escape closes the menu and returns focus to the button.
+- A click outside the switcher closes the menu.
+- Tabbing out of the menu closes it.
 
 ## Versioning
 

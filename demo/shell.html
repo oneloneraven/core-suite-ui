@@ -50,15 +50,29 @@
         <button class="cs-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <a class="cs-brand" href="#">
-          <span class="cs-mark"><svg aria-hidden="true" focusable="false"><use href="#mark-e" /></svg></span>
-          <span class="cs-brand-name">Engage</span>
-        </a>
-        <nav class="cs-suite" aria-label="Core Suite">
-          <a class="cs-suite-link" href="#"><span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>Guardian</a>
-          <a class="cs-suite-link" href="#"><span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-c" /></svg></span>Coraxia</a>
-        </nav>
+        <div class="cs-switcher">
+          <button class="cs-switcher-button" type="button" id="switcher-button" aria-haspopup="menu" aria-expanded="false" aria-controls="switcher-menu">
+            <span class="cs-mark"><svg aria-hidden="true" focusable="false"><use href="#mark-e" /></svg></span>
+            Engage
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+          <div class="cs-switcher-menu" id="switcher-menu" role="menu" aria-labelledby="switcher-button" hidden>
+            <a class="cs-switcher-item" role="menuitem" tabindex="-1" href="#">
+              <span class="cs-mark"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>
+              <span>
+                <span class="cs-switcher-name">Guardian</span>
+                <span class="cs-switcher-desc">Repository and account checks</span>
+              </span>
+            </a>
+          </div>
+        </div>
         <div class="cs-topbar-end">
+          <span class="cs-topbar-status">
+            <span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>
+            <span class="cs-dot" aria-hidden="true"></span>
+            <span class="cs-topbar-status-text">All 23 repositories passing</span>
+            <span class="cs-topbar-status-short" aria-hidden="true">All passing</span>
+          </span>
           <label class="cs-search">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <input type="search" aria-label="Search messages" placeholder="Search messages">
