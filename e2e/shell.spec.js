@@ -97,6 +97,50 @@ for (const [name, width, height] of VIEWPORTS) {
       }
     });
 
+    it("the product switcher menu is closed until opened, 260px wide and inside the viewport", async () => {
+      const menu = $(".cs-switcher-menu");
+      expect(await menu.isDisplayed()).toBe(false);
+      await $(".cs-switcher-button").click();
+      await menu.waitForDisplayed();
+      const box = await browser.execute(
+        el => {
+          const { left, right, width: menuWidth, top } = el.getBoundingClientRect();
+          const button = document.querySelector(".cs-switcher-button").getBoundingClientRect();
+          return { left, right, width: Math.round(menuWidth), below: top >= button.bottom };
+        },
+        await menu,
+      );
+      expect(box.width).toBe(260);
+      expect(box.below).toBe(true);
+      expect(box.left).toBeGreaterThanOrEqual(0);
+      expect(box.right).toBeLessThanOrEqual(width);
+      const onTop = await browser.execute(() => {
+        const item = document.querySelector(".cs-switcher-item");
+        const { left, top, width: w, height: h } = item.getBoundingClientRect();
+        return item.contains(document.elementFromPoint(left + w / 2, top + h / 2));
+      });
+      expect(onTop).toBe(true);
+    });
+
+    it("the open switcher button takes the raised background", async () => {
+      const button = $(".cs-switcher-button");
+      await button.click();
+      const background = await browser.execute(el => getComputedStyle(el).backgroundColor, await button);
+      expect(background).toBe(await colourOf("--raised"));
+    });
+
+    it("the status text is hidden visually below 768px but never removed", async () => {
+      const text = await browser.execute(() => {
+        const el = document.querySelector(".cs-topbar-status > span:last-child");
+        return { display: getComputedStyle(el).display, width: el.getBoundingClientRect().width };
+      });
+      expect(text.display).not.toBe("none");
+      if (width < 768) expect(text.width).toBeLessThanOrEqual(1);
+      else expect(text.width).toBeGreaterThan(50);
+      expect(await $(".cs-topbar-status .cs-dot").isDisplayed()).toBe(true);
+      expect(await $(".cs-topbar-status .cs-mark").isDisplayed()).toBe(true);
+    });
+
     it("focus ring is a 2px accent outline", async () => {
       await openNavIfCollapsed();
       await tabTo(".cs-nav-item");

@@ -8,6 +8,15 @@ menu?.addEventListener("click", () => {
   body?.toggleAttribute("data-nav-open", open);
 });
 
+const switcher = document.querySelector(".cs-switcher-button");
+const switcherMenu = /** @type {HTMLElement | null} */ (document.querySelector(".cs-switcher-menu"));
+
+switcher?.addEventListener("click", () => {
+  const open = switcher.getAttribute("aria-expanded") !== "true";
+  switcher.setAttribute("aria-expanded", String(open));
+  if (switcherMenu) switcherMenu.hidden = !open;
+});
+
 theme?.addEventListener("change", () => {
   if (theme.value === "system") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.dataset.theme = theme.value;
