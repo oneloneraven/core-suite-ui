@@ -48,31 +48,6 @@
   height: 14px;
 }
 
-.cs-suite {
-  display: flex;
-  flex: none;
-  gap: var(--step-1);
-  padding-left: var(--step-3);
-  border-left: 1px solid var(--line);
-}
-
-.cs-suite-link {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: var(--control-small);
-  padding: 0 var(--step-2);
-  border-radius: var(--radius-control);
-  color: var(--muted);
-  font-size: var(--text-small);
-  text-decoration: none;
-}
-
-.cs-suite-link:hover {
-  color: var(--text);
-  text-decoration: none;
-}
-
 .cs-switcher {
   position: relative;
   flex: none;
@@ -350,10 +325,6 @@
 @media (max-width: 767px) {
   .cs-menu {
     display: inline-flex;
-  }
-
-  .cs-suite-link {
-    font-size: 0;
   }
 
   .cs-topbar-end {
