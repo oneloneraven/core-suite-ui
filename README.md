@@ -85,11 +85,6 @@ An app is a top bar over a body holding the navigation and the main area.
       <span class="cs-mark"><svg aria-hidden="true" focusable="false"><use href="#mark-e" /></svg></span>
       Engage
     </a>
-    <nav class="cs-suite" aria-label="Core Suite">
-      <a class="cs-suite-link" href="…">
-        <span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>Guardian
-      </a>
-    </nav>
     <div class="cs-topbar-end">
       <label class="cs-search"><svg aria-hidden="true">…</svg><input type="search" aria-label="Search" placeholder="Search"></label>
     </div>
@@ -124,8 +119,6 @@ An app is a top bar over a body holding the navigation and the main area.
 #### Product switcher
 
 To switch between tools, use the switcher in the top bar in place of `cs-brand`. The button names the current tool and the menu links to the others.
-
-The switcher also replaces `cs-suite` in the top bar. `cs-suite` and `cs-suite-link` are deprecated and will be removed in a future major release.
 
 ```html
 <div class="cs-switcher">
@@ -289,7 +282,7 @@ The base type is 14 pixels. Page titles use `cs-title`, section headings `cs-hea
 
 Every class the CSS defines, by part. Anything not listed here is not part of the contract.
 
-- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-suite`, `.cs-suite-link`, `.cs-switcher`, `.cs-switcher-button`, `.cs-switcher-menu`, `.cs-switcher-item`, `.cs-switcher-name`, `.cs-switcher-desc`, `.cs-topbar-status`, `.cs-topbar-status-text`, `.cs-topbar-status-short`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
+- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-switcher`, `.cs-switcher-button`, `.cs-switcher-menu`, `.cs-switcher-item`, `.cs-switcher-name`, `.cs-switcher-desc`, `.cs-topbar-status`, `.cs-topbar-status-text`, `.cs-topbar-status-short`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
 - Statistics: `.cs-stats`, `.cs-stat`, `.cs-stat-label`, `.cs-stat-value`, `.cs-stat-note`
 - Panels and tables: `.cs-panel`, `.cs-panel-header`, `.cs-panel-meta`, `.cs-heading`, `.cs-fire-rule`, `.cs-scroll`, `.cs-table`, `.cs-num`, `.cs-actions`, `.cs-truncate`
 - Controls: `.cs-button`, `.cs-primary`, `.cs-attention`, `.cs-destructive`, `.cs-danger`, `.cs-small`, `.cs-segmented`, `.cs-pill`, `.cs-dot`, `.cs-dot-attention`, `.cs-dot-danger`, `.cs-dot-muted`, `.cs-tabs`, `.cs-tab`
