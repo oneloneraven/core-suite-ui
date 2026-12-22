@@ -154,6 +154,10 @@
   white-space: nowrap;
 }
 
+.cs-topbar-status-short {
+  display: none;
+}
+
 .cs-topbar-end {
   display: flex;
   flex: 1;
@@ -340,12 +344,16 @@
     font-size: 0;
   }
 
-  .cs-topbar-status > span:not(.cs-mark, .cs-dot) {
+  .cs-topbar-status-text {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+
+  .cs-topbar-status-short {
+    display: inline;
   }
 
   .cs-body {

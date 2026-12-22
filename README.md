@@ -153,12 +153,13 @@ The menu is closed with the `hidden` attribute. Your script toggles it together 
   <span class="cs-topbar-status">
     <span class="cs-mark cs-mark-small"><svg aria-hidden="true" focusable="false"><use href="#mark-g" /></svg></span>
     <span class="cs-dot" aria-hidden="true"></span>
-    <span>All checks passing</span>
+    <span class="cs-topbar-status-text">All 23 repositories passing</span>
+    <span class="cs-topbar-status-short" aria-hidden="true">All passing</span>
   </span>
 </div>
 ```
 
-The dot takes the same state classes as in a pill. Put the text in a plain `span`: below 768 pixels it is hidden visually and stays available to screen readers. The text must name the state, since the dot's colour alone does not.
+The dot takes the same state classes as in a pill. From 768 pixels `cs-topbar-status-text` shows. Below that it is hidden visually, stays available to screen readers, and `cs-topbar-status-short` shows in its place. The short label must state the status in words (for example "All passing", "3 failing" or "Not connected"), so that state is never shown by colour alone.
 
 ### Statistics
 
@@ -286,7 +287,7 @@ The base type is 14 pixels. Page titles use `cs-title`, section headings `cs-hea
 
 Every class the CSS defines, by part. Anything not listed here is not part of the contract.
 
-- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-suite`, `.cs-suite-link`, `.cs-switcher`, `.cs-switcher-button`, `.cs-switcher-menu`, `.cs-switcher-item`, `.cs-switcher-name`, `.cs-switcher-desc`, `.cs-topbar-status`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
+- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-suite`, `.cs-suite-link`, `.cs-switcher`, `.cs-switcher-button`, `.cs-switcher-menu`, `.cs-switcher-item`, `.cs-switcher-name`, `.cs-switcher-desc`, `.cs-topbar-status`, `.cs-topbar-status-text`, `.cs-topbar-status-short`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
 - Statistics: `.cs-stats`, `.cs-stat`, `.cs-stat-label`, `.cs-stat-value`, `.cs-stat-note`
 - Panels and tables: `.cs-panel`, `.cs-panel-header`, `.cs-panel-meta`, `.cs-heading`, `.cs-fire-rule`, `.cs-scroll`, `.cs-table`, `.cs-num`, `.cs-actions`, `.cs-truncate`
 - Controls: `.cs-button`, `.cs-primary`, `.cs-attention`, `.cs-destructive`, `.cs-danger`, `.cs-small`, `.cs-segmented`, `.cs-pill`, `.cs-dot`, `.cs-dot-attention`, `.cs-dot-danger`, `.cs-dot-muted`, `.cs-tabs`, `.cs-tab`

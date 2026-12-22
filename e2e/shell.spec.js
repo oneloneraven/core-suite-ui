@@ -129,16 +129,26 @@ for (const [name, width, height] of VIEWPORTS) {
       expect(background).toBe(await colourOf("--raised"));
     });
 
-    it("the status text is hidden visually below 768px but never removed", async () => {
-      const text = await browser.execute(() => {
-        const el = document.querySelector(".cs-topbar-status > span:last-child");
-        return { display: getComputedStyle(el).display, width: el.getBoundingClientRect().width };
-      });
+    it("the status shows the full text from 768px and the short label below it", async () => {
+      const [text, short] = await browser.execute(() =>
+        [".cs-topbar-status-text", ".cs-topbar-status-short"].map(selector => {
+          const el = document.querySelector(selector);
+          return { display: getComputedStyle(el).display, width: el.getBoundingClientRect().width };
+        }),
+      );
       expect(text.display).not.toBe("none");
-      if (width < 768) expect(text.width).toBeLessThanOrEqual(1);
-      else expect(text.width).toBeGreaterThan(50);
+      if (width < 768) {
+        expect(text.width).toBeLessThanOrEqual(1);
+        expect(short.display).not.toBe("none");
+        expect(short.width).toBeGreaterThan(40);
+      } else {
+        expect(text.width).toBeGreaterThan(50);
+        expect(short.display).toBe("none");
+      }
       expect(await $(".cs-topbar-status .cs-dot").isDisplayed()).toBe(true);
       expect(await $(".cs-topbar-status .cs-mark").isDisplayed()).toBe(true);
+      const overflow = await browser.execute(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
     });
 
     it("focus ring is a 2px accent outline", async () => {
