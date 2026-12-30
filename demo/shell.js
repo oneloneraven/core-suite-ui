@@ -17,6 +17,15 @@ switcher?.addEventListener("click", () => {
   if (switcherMenu) switcherMenu.hidden = !open;
 });
 
+for (const toggle of document.querySelectorAll(".cs-nav-toggle")) {
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    const pages = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+    if (pages) pages.hidden = !open;
+  });
+}
+
 theme?.addEventListener("change", () => {
   if (theme.value === "system") document.documentElement.removeAttribute("data-theme");
   else document.documentElement.dataset.theme = theme.value;

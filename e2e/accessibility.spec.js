@@ -68,3 +68,18 @@ for (const theme of THEMES) {
     });
   }
 }
+
+for (const theme of THEMES) {
+  for (const [width, height] of VIEWPORTS) {
+    describe(`the expanded navigation in ${theme} at ${width}px`, () => {
+      it("has no WCAG 2.2 AA violations", async () => {
+        await load("/shell.html", theme, width, height);
+        if (await $(".cs-menu").isDisplayed()) await $(".cs-menu").click();
+        await $(".cs-nav-toggle").click();
+        await $(".cs-nav-children").waitForDisplayed();
+        const violations = await scan();
+        expect(JSON.stringify(violations, null, 2)).toBe("[]");
+      });
+    });
+  }
+}

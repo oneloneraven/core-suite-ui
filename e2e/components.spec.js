@@ -248,4 +248,15 @@ describe("components under a coarse pointer", () => {
       for (const size of sizes) expect(size).toBeGreaterThanOrEqual(44);
     }
   });
+
+  it("the navigation's expand control is at least 44px both ways", async () => {
+    await cdp("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+    await cdp("Emulation.setEmitTouchEventsForMouse", { enabled: true, configuration: "mobile" });
+    await browser.setViewport({ width: 1280, height: 800 });
+    await browser.url("/shell.html");
+    const toggle = $(".cs-nav-toggle");
+    await toggle.waitForDisplayed();
+    expect(await toggle.getSize("width")).toBeGreaterThanOrEqual(44);
+    expect(await toggle.getSize("height")).toBeGreaterThanOrEqual(44);
+  });
 });
