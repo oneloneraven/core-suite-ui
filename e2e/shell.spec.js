@@ -86,7 +86,7 @@ for (const [name, width, height] of VIEWPORTS) {
       const clipped = await browser.execute(el => el.scrollWidth > el.clientWidth, text);
       expect(clipped).toBe(true);
       const item = await $(".cs-nav-item.demo-long");
-      expect(await item.getSize("width")).toBeLessThanOrEqual(width < 768 ? width : 220);
+      expect(await item.getSize("width")).toBeLessThanOrEqual(width < 768 ? width : 248);
       for (const badge of await $$(".cs-nav-item.demo-long .cs-nav-count")) {
         const inside = await browser.execute(
           (badgeEl, itemEl) => badgeEl.getBoundingClientRect().right <= itemEl.getBoundingClientRect().right,
@@ -95,6 +95,31 @@ for (const [name, width, height] of VIEWPORTS) {
         );
         expect(inside).toBe(true);
       }
+    });
+
+    it("a row opens its pages by keyboard, and its link is a separate stop", async () => {
+      await openNavIfCollapsed();
+      const pages = $(".cs-nav-children");
+      expect(await pages.isDisplayed()).toBe(false);
+      await tabTo(".cs-nav-toggle");
+      await browser.keys("Enter");
+      await pages.waitForDisplayed();
+      expect(await $(".cs-nav-toggle").getAttribute("aria-expanded")).toBe("true");
+      await browser.keys("Tab");
+      expect(await browser.execute(() => document.activeElement?.matches(".cs-nav-row .cs-nav-item"))).toBe(true);
+      await browser.keys("Tab");
+      expect(await browser.execute(() => document.activeElement?.matches(".cs-nav-children .cs-nav-item"))).toBe(true);
+      const overflow = await browser.execute(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+
+    it("a quiet count looks different from one that needs attention", async () => {
+      await openNavIfCollapsed();
+      await $(".cs-nav-toggle").click();
+      const background = selector =>
+        browser.execute(match => getComputedStyle(document.querySelector(match)).backgroundColor, selector);
+      expect(await background(".cs-nav-children .cs-nav-count:not(.cs-quiet)")).toBe(await colourOf("--attention"));
+      expect(await background(".cs-nav-children .cs-quiet")).toBe(await colourOf("--raised"));
     });
 
     it("the product switcher menu is closed until opened, 260px wide and inside the viewport", async () => {
