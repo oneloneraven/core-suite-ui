@@ -101,12 +101,12 @@ for (const [name, width, height] of VIEWPORTS) {
       await openNavIfCollapsed();
       const pages = $(".cs-nav-children");
       expect(await pages.isDisplayed()).toBe(false);
-      await tabTo(".cs-nav-toggle");
+      await tabTo(".cs-nav-row .cs-nav-item");
+      await browser.keys("Tab");
+      expect(await browser.execute(() => document.activeElement?.matches(".cs-nav-toggle"))).toBe(true);
       await browser.keys("Enter");
       await pages.waitForDisplayed();
       expect(await $(".cs-nav-toggle").getAttribute("aria-expanded")).toBe("true");
-      await browser.keys("Tab");
-      expect(await browser.execute(() => document.activeElement?.matches(".cs-nav-row .cs-nav-item"))).toBe(true);
       await browser.keys("Tab");
       expect(await browser.execute(() => document.activeElement?.matches(".cs-nav-children .cs-nav-item"))).toBe(true);
       const overflow = await browser.execute(() => document.documentElement.scrollWidth - window.innerWidth);
