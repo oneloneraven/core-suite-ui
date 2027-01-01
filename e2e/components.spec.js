@@ -31,6 +31,22 @@ async function cdp(command, params) {
   if (!response.ok) throw new Error(`${command} failed: ${await response.text()}`);
 }
 
+/** Where each count in the navigation ends, with one on a plain, an expanding and a nested row. */
+async function countEnds() {
+  await browser.setViewport({ width: 1280, height: 800 });
+  await browser.url("/shell.html");
+  await $(".cs-nav-toggle").click();
+  await $(".cs-nav-children").waitForDisplayed();
+  return browser.execute(() => {
+    document
+      .querySelector(".cs-nav-row .cs-nav-item")
+      ?.insertAdjacentHTML("beforeend", '<span class="cs-nav-count">1</span>');
+    return [...document.querySelectorAll(".cs-nav .cs-nav-count:last-child")].map(count =>
+      Math.round(count.getBoundingClientRect().right),
+    );
+  });
+}
+
 async function load(width, height) {
   await browser.setViewport({ width, height });
   await browser.url(PAGE);
@@ -246,6 +262,15 @@ describe("components under a coarse pointer", () => {
       const sizes = await heights(selector);
       expect(sizes.length).toBeGreaterThan(0);
       for (const size of sizes) expect(size).toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  it("every count in the navigation ends at the same place, with a mouse and by touch", async () => {
+    for (const enabled of [false, true]) {
+      await cdp("Emulation.setTouchEmulationEnabled", { enabled, maxTouchPoints: 1 });
+      const ends = await countEnds();
+      expect(ends.length).toBeGreaterThan(4);
+      expect(new Set(ends).size).toBe(1);
     }
   });
 

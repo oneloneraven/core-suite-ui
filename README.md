@@ -129,7 +129,7 @@ A row that links to a page and opens a list of the pages beneath it.
   <div class="cs-nav-branch">
     <div class="cs-nav-row">
       <a class="cs-nav-item" href="…"><img class="cs-icon" src="…" alt=""><span class="cs-nav-text">A product</span></a>
-      <button class="cs-nav-toggle" type="button" aria-label="A product's pages" aria-expanded="true" aria-controls="pages-a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg></button>
+      <button class="cs-nav-toggle" type="button" aria-label="A product's pages" aria-expanded="true" aria-controls="pages-a"><svg class="cs-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10h10l-5 5.5z" /></svg></button>
     </div>
     <div class="cs-nav-children" id="pages-a">
       <a class="cs-nav-item" href="…" aria-current="page"><span class="cs-nav-text">Inbox</span><span class="cs-nav-count" role="img" aria-label="2 need a reply">2</span><span class="cs-nav-count cs-quiet" role="img" aria-label="5 unread">5</span></a>
@@ -139,6 +139,8 @@ A row that links to a page and opens a list of the pages beneath it.
 ```
 
 - Your script toggles `aria-expanded` on `cs-nav-toggle` and `hidden` on `cs-nav-children`. The toggle comes after the link, at the end of the row. Its icon points down, and turns to point up when the row is open. It turns at once when reduced motion is on.
+- `cs-expand` is the small solid chevron in a circle. Use it on the icon of anything else that opens, and set the `--expand` custom property for another size than 18 pixels.
+- Rows without a toggle keep its room, so every count ends at the same place.
 - `cs-nav-branch` also works outside `cs-nav`, for a page that is the list itself.
 - `cs-wide` gives the navigation room for two counts beside a name.
 
@@ -308,7 +310,7 @@ The base type is 14 pixels. Page titles use `cs-title`, section headings `cs-hea
 
 Every class the CSS defines, by part. Anything not listed here is not part of the contract.
 
-- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-home`, `.cs-switcher`, `.cs-switcher-button`, `.cs-switcher-menu`, `.cs-switcher-item`, `.cs-switcher-name`, `.cs-switcher-desc`, `.cs-topbar-status`, `.cs-topbar-status-text`, `.cs-topbar-status-short`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-quiet`, `.cs-wide`, `.cs-nav-branch`, `.cs-nav-row`, `.cs-nav-toggle`, `.cs-nav-children`, `.cs-icon`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
+- Shell: `.cs-app`, `.cs-topbar`, `.cs-topbar-end`, `.cs-brand`, `.cs-mark`, `.cs-mark-small`, `.cs-menu`, `.cs-home`, `.cs-switcher`, `.cs-switcher-button`, `.cs-switcher-menu`, `.cs-switcher-item`, `.cs-switcher-name`, `.cs-switcher-desc`, `.cs-topbar-status`, `.cs-topbar-status-text`, `.cs-topbar-status-short`, `.cs-search`, `.cs-body`, `.cs-nav`, `.cs-nav-group`, `.cs-nav-label`, `.cs-nav-item`, `.cs-nav-text`, `.cs-nav-count`, `.cs-quiet`, `.cs-wide`, `.cs-nav-branch`, `.cs-nav-row`, `.cs-nav-toggle`, `.cs-expand`, `.cs-nav-children`, `.cs-icon`, `.cs-swatch`, `.cs-main`, `.cs-narrow`, `.cs-page-header`, `.cs-title`, `.cs-context`, `.cs-page-actions`
 - Statistics: `.cs-stats`, `.cs-stat`, `.cs-stat-label`, `.cs-stat-value`, `.cs-stat-note`
 - Panels and tables: `.cs-panel`, `.cs-panel-header`, `.cs-panel-meta`, `.cs-heading`, `.cs-fire-rule`, `.cs-scroll`, `.cs-table`, `.cs-num`, `.cs-actions`, `.cs-truncate`
 - Controls: `.cs-button`, `.cs-primary`, `.cs-attention`, `.cs-destructive`, `.cs-danger`, `.cs-small`, `.cs-segmented`, `.cs-pill`, `.cs-dot`, `.cs-dot-attention`, `.cs-dot-danger`, `.cs-dot-muted`, `.cs-tabs`, `.cs-tab`
