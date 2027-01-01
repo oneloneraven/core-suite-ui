@@ -58,8 +58,10 @@
   border-bottom: 0;
 }
 
-.cs-table tbody tr:hover td {
-  background: var(--raised);
+@media (hover: hover) {
+  .cs-table tbody tr:hover td {
+    background: var(--raised);
+  }
 }
 
 .cs-table .cs-num {
@@ -131,9 +133,11 @@
   white-space: nowrap;
 }
 
-.cs-button:hover {
-  background: var(--raised);
-  text-decoration: none;
+@media (hover: hover) {
+  .cs-button:hover {
+    background: var(--raised);
+    text-decoration: none;
+  }
 }
 
 .cs-button.cs-primary {
@@ -154,13 +158,15 @@
   color: var(--danger);
 }
 
-.cs-button.cs-primary:hover,
-.cs-button.cs-attention:hover {
-  opacity: 0.9;
-}
+@media (hover: hover) {
+  .cs-button.cs-primary:hover,
+  .cs-button.cs-attention:hover {
+    opacity: 0.9;
+  }
 
-.cs-button.cs-destructive:hover {
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  .cs-button.cs-destructive:hover {
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+  }
 }
 
 .cs-button.cs-small {
@@ -189,9 +195,11 @@
   font: 600 var(--text-small) / 1 var(--font-text);
 }
 
-.cs-segmented button:hover {
-  background: var(--raised);
-  color: var(--text);
+@media (hover: hover) {
+  .cs-segmented button:hover {
+    background: var(--raised);
+    color: var(--text);
+  }
 }
 
 .cs-segmented button[aria-pressed="true"] {
@@ -247,8 +255,10 @@
   font: 700 var(--text-small) / 1 var(--font-text);
 }
 
-.cs-check:hover {
-  background: var(--raised);
+@media (hover: hover) {
+  .cs-check:hover {
+    background: var(--raised);
+  }
 }
 
 .cs-check.cs-fail {
@@ -372,9 +382,11 @@
   text-decoration: none;
 }
 
-.cs-tab:hover {
-  color: var(--text);
-  text-decoration: none;
+@media (hover: hover) {
+  .cs-tab:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
 }
 
 .cs-tab[aria-current="page"] {

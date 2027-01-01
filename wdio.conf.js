@@ -28,11 +28,14 @@ function stopServer() {
   } catch {}
 }
 
+// Headless Chrome says it has no pointer, so hover styles wouldn't apply: 2 is a pointer that hovers, 4 a fine one.
+const MOUSE = "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4";
+
 const BROWSERS = {
   chrome: {
     browserName: "chrome",
     browserVersion: "stable",
-    "goog:chromeOptions": { args: ["--headless=new", "--no-sandbox"] },
+    "goog:chromeOptions": { args: ["--headless=new", "--no-sandbox", MOUSE] },
   },
   firefox: { browserName: "firefox", browserVersion: "stable", "moz:firefoxOptions": { args: ["-headless"] } },
 };

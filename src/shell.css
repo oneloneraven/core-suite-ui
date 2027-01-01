@@ -26,8 +26,10 @@
   text-decoration: none;
 }
 
-.cs-brand:hover {
-  text-decoration: none;
+@media (hover: hover) {
+  .cs-brand:hover {
+    text-decoration: none;
+  }
 }
 
 .cs-mark {
@@ -67,10 +69,16 @@
   font: 700 15px/1 var(--font-display);
 }
 
-.cs-switcher-button:hover,
 .cs-switcher-button[aria-expanded="true"] {
   background: var(--raised);
   border-color: var(--line);
+}
+
+@media (hover: hover) {
+  .cs-switcher-button:hover {
+    background: var(--raised);
+    border-color: var(--line);
+  }
 }
 
 .cs-switcher-menu {
@@ -103,10 +111,16 @@
   text-decoration: none;
 }
 
-.cs-switcher-item:hover,
 .cs-switcher-item:focus-visible {
   background: var(--raised);
   text-decoration: none;
+}
+
+@media (hover: hover) {
+  .cs-switcher-item:hover {
+    background: var(--raised);
+    text-decoration: none;
+  }
 }
 
 .cs-switcher-name {
@@ -211,9 +225,11 @@
   color: var(--muted);
 }
 
-.cs-home:hover {
-  background: var(--raised);
-  color: var(--text);
+@media (hover: hover) {
+  .cs-home:hover {
+    background: var(--raised);
+    color: var(--text);
+  }
 }
 
 .cs-home[aria-current="page"] {
@@ -256,9 +272,11 @@
   text-decoration: none;
 }
 
-.cs-nav-item:hover {
-  background: color-mix(in srgb, var(--raised) 60%, transparent);
-  text-decoration: none;
+@media (hover: hover) {
+  .cs-nav-item:hover {
+    background: color-mix(in srgb, var(--raised) 60%, transparent);
+    text-decoration: none;
+  }
 }
 
 .cs-nav-item[aria-current="page"] {
@@ -355,8 +373,10 @@
   transition: transform 150ms ease-out;
 }
 
-.cs-nav-toggle:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .cs-nav-toggle:hover {
+    color: var(--text);
+  }
 }
 
 .cs-nav-toggle[aria-expanded="true"] svg {
