@@ -249,7 +249,7 @@
   gap: 10px;
   min-width: 0;
   height: var(--control);
-  padding: 0 10px;
+  padding: 0 var(--nav-end, 10px) 0 10px;
   border-radius: var(--radius-control);
   color: var(--text);
   font-size: var(--text-table);
@@ -300,15 +300,22 @@
   margin-left: -4px;
 }
 
+/* Rows without a toggle keep its room, so every count ends at the same place. */
+.cs-nav:has(.cs-nav-toggle),
 .cs-nav-branch {
   --nav-toggle: 28px;
+  --nav-end: calc(var(--nav-toggle) + 12px);
+}
 
+.cs-nav-branch {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .cs-nav-row {
+  --nav-end: 10px;
+
   display: flex;
   align-items: center;
   gap: 2px;
@@ -333,12 +340,22 @@
   cursor: pointer;
 }
 
+.cs-expand {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--expand, 18px);
+  height: var(--expand, 18px);
+  padding: calc(var(--expand, 18px) / 9);
+  background: var(--raised);
+  border-radius: 50%;
+  fill: currentColor;
+}
+
 .cs-nav-toggle svg {
   transition: transform 150ms ease-out;
 }
 
 .cs-nav-toggle:hover {
-  background: color-mix(in srgb, var(--raised) 60%, transparent);
   color: var(--text);
 }
 
@@ -470,6 +487,7 @@
 }
 
 @media (pointer: coarse) {
+  .cs-nav:has(.cs-nav-toggle),
   .cs-nav-branch {
     --nav-toggle: 44px;
   }
