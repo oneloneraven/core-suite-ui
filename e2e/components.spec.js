@@ -274,6 +274,18 @@ describe("components under a coarse pointer", () => {
     }
   });
 
+  it("a row keeps its background on a touchscreen, where the last one tapped still counts as hovered", async () => {
+    await cdp("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+    await load(375, 800);
+    expect(await browser.execute(() => matchMedia("(hover: none)").matches)).toBe(true);
+    const cell = await $("#needs-you tbody tr:first-child td:nth-child(2)");
+    const background = () => browser.execute(el => getComputedStyle(el).backgroundColor, cell);
+    const before = await background();
+    await cell.moveTo();
+    expect(await browser.execute(el => el.matches(":hover"), cell)).toBe(true);
+    expect(await background()).toBe(before);
+  });
+
   it("the navigation's expand control is at least 44px both ways", async () => {
     await cdp("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
     await cdp("Emulation.setEmitTouchEventsForMouse", { enabled: true, configuration: "mobile" });
