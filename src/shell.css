@@ -200,6 +200,26 @@
   cursor: pointer;
 }
 
+.cs-home {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control);
+  height: var(--control);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+}
+
+.cs-home:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.cs-home[aria-current="page"] {
+  color: var(--text);
+}
+
 .cs-body {
   display: flex;
   flex: 1;
@@ -304,13 +324,17 @@
   align-items: center;
   justify-content: center;
   width: var(--nav-toggle);
-  height: var(--control);
+  height: var(--nav-toggle);
   padding: 0;
   background: transparent;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: 50%;
   color: var(--muted);
   cursor: pointer;
+}
+
+.cs-nav-toggle svg {
+  transition: transform 150ms ease-out;
 }
 
 .cs-nav-toggle:hover {
@@ -319,7 +343,7 @@
 }
 
 .cs-nav-toggle[aria-expanded="true"] svg {
-  transform: rotate(90deg);
+  transform: rotate(180deg);
 }
 
 .cs-nav-children {
@@ -333,7 +357,7 @@
 }
 
 .cs-nav-children .cs-nav-item {
-  padding-left: calc(var(--nav-toggle) + 32px);
+  padding-left: 36px;
 }
 
 .cs-nav-group {
@@ -347,6 +371,14 @@
   padding: 0 10px 6px;
   color: var(--muted);
   font-size: var(--text-small);
+}
+
+.cs-icon {
+  flex: none;
+  width: var(--icon, 16px);
+  height: var(--icon, 16px);
+  border-radius: 24%;
+  object-fit: cover;
 }
 
 .cs-swatch {
@@ -394,7 +426,8 @@
 }
 
 @media (max-width: 767px) {
-  .cs-menu {
+  .cs-menu,
+  .cs-home {
     display: inline-flex;
   }
 
@@ -444,11 +477,19 @@
   .cs-nav-item,
   .cs-nav-toggle,
   .cs-menu,
+  .cs-home,
   .cs-switcher-button {
     height: 44px;
   }
 
-  .cs-menu {
+  .cs-menu,
+  .cs-home {
     width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-nav-toggle svg {
+    transition: none;
   }
 }
